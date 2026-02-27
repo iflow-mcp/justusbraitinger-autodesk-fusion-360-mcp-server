@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_justusbraitinger-autodesk-fusion-360-mcp-server"
+version = "0.1.0"
+description = "Autodesk Fusion 360 MCP Server - Connect AI assistants with Fusion 360 through Model Context Protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Justus Braitinger", email = "justus@braitinger.org"}
+]
+maintainers = [
+    {name = "iFlow Team", email = "iflow@example.com"}
+]
+keywords = ["mcp", "fusion360", "autodesk", "cad", "3d", "modeling"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "fastmcp>=2.12.0",
+    "uvicorn>=0.35.0",
+    "requests>=2.32.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "ruff",
+]
+
+[project.scripts]
+fusion-mcp = "Server.MCP_Server:main"
+
+[project.urls]
+Homepage = "https://github.com/JustusBraitinger/Autodesk-Fusion-360-MCP-Server"
+Repository = "https://github.com/JustusBraitinger/Autodesk-Fusion-360-MCP-Server"
+Issues = "https://github.com/JustusBraitinger/Autodesk-Fusion-360-MCP-Server/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["Server"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/Server",
+    "/README.md",
+    "/LICENSE",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

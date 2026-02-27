@@ -3,7 +3,7 @@ import json
 import logging
 import requests
 from mcp.server.fastmcp import FastMCP
-import config
+from . import config
 
 
 
@@ -1078,8 +1078,12 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--server_type", type=str, default="sse", choices=["sse", "stdio"]
+        "--server_type", type=str, default="stdio", choices=["sse", "stdio"]
     )
     args = parser.parse_args()
 
     mcp.run(transport=args.server_type)
+
+def main():
+    """Main entry point for the MCP server."""
+    mcp.run(transport="stdio")
